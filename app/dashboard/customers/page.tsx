@@ -1,5 +1,5 @@
 import { fetchFilteredCustomers } from '@/app/lib/data';
-import Table from '@/app/ui/customers/table';
+import CustomersTable from '@/app/ui/customers/table';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -9,7 +9,6 @@ export const metadata: Metadata = {
 export default async function Page(props: {
   searchParams?: Promise<{
     query?: string;
-    page?: string;
   }>;
 }) {
   const searchParams = await props.searchParams;
@@ -18,7 +17,7 @@ export default async function Page(props: {
 
   return (
     <main>
-      <Table customers={customers} />
+      <CustomersTable customers={customers} />
     </main>
   );
-} 
+}
